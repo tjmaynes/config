@@ -173,6 +173,14 @@ prerequisites.
 After changing the REA package, activate the configuration explicitly and restart
 Codex to load the server and skill.
 
+`last30DaysDeps` (see `lib/last80days-deps.nix`) pins the
+[Printing Press](https://github.com/mvanhorn/printing-press-library) npm installer
+(`printing-press-library`) and the Digg, arXiv, Techmeme, and Yahoo Finance CLIs
+that `last30days` expects. The installer uses `buildNpmPackage` with a vendored
+lockfile; each CLI is a hash-pinned GitHub release binary. Refresh those hashes
+when a `*-current` release moves. Activation is required before the tools appear
+on PATH.
+
 Home Manager also links the global Codex instructions from
 [`modules/common/home/files/context.md`](modules/common/home/files/context.md)
 to `~/.codex/AGENTS.md` on Gaia. Edit the repository file to update
