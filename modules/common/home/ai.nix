@@ -8,6 +8,8 @@
 let
   agentSkills = import ../../../lib/agent-skills.nix { inherit lib; };
   aiPackages = llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+  last80Days = import ../../../lib/last80days-packages.nix { inherit lib pkgs; };
+  # last80Days.packages installs printing-press-library plus last30DaysDeps.clis.
   rea = pkgs.buildNpmPackage rec {
     pname = "rea-agents";
     version = "6.9.0";
@@ -64,7 +66,8 @@ in
   home.packages = [
     rea
     pkgs.frida-tools
-  ];
+  ]
+  ++ last80Days.packages;
 
   programs.codex = {
     enable = true;
