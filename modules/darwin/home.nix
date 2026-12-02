@@ -13,7 +13,6 @@
   home.sessionVariables.EDITOR = lib.mkDefault "code";
 
   programs = {
-    cursor.enable = true;
     mpv.enable = true;
     zsh.initContent = lib.mkAfter ''
       if [[ $options[zle] = on ]] && [[ -x /opt/homebrew/bin/atuin ]]; then
