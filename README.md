@@ -62,7 +62,7 @@ Update only Codex from its `nixos-unstable` package source:
 make update-unstable
 ```
 
-Update Home Manager's pre-release Codex support without changing nixpkgs or
+Update Home Manager within its pinned release without changing nixpkgs or
 nix-darwin:
 
 ```sh
@@ -155,10 +155,9 @@ outside this repository and outside the Nix store.
 
 ## Codex and MCP connections
 
-Codex comes from the locked `llm-agents.nix` input, while Home
-Manager tracks its pre-release 26.11 development line for native Codex support.
-Nixpkgs and nix-darwin remain pinned to their 26.05 release branches. Home Manager may emit
-a version-mismatch warning for this deliberate boundary; do not suppress it.
+Codex comes from the locked `llm-agents.nix` input. Nixpkgs, nix-darwin,
+and Home Manager track their 26.11 release branches, with exact revisions pinned
+in `flake.lock`. Home Manager provides native Codex support.
 
 Home Manager merges the declared Codex settings into the writable
 `~/.codex/config.toml` only during explicit activation. It preserves other
