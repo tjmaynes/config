@@ -10,7 +10,13 @@
     ./vscode.nix
   ];
 
-  home.sessionVariables.EDITOR = lib.mkDefault "code";
+  home = {
+    sessionVariables.EDITOR = lib.mkDefault "code";
+
+    activation.ensureScreencaptureDirectory = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run mkdir -p -- "${user.homeDirectory}/workspace/screencaptures"
+    '';
+  };
 
   programs = {
     mpv.enable = true;
@@ -37,12 +43,5 @@
   targets.darwin = {
     copyApps.enable = true;
     linkApps.enable = false;
-  };
-
-  home.activation = {
-    ensureScreencaptureDirectory = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      run mkdir -p -- "${user.homeDirectory}/workspace/screencaptures"
-    '';
-
   };
 }
