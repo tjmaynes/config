@@ -73,6 +73,10 @@ class CodexHomeTests(unittest.TestCase):
                     eval_json(f"{home}.programs.codex.settings.model"),
                     "gpt-6.1-terra",
                 )
+                self.assertEqual(
+                    eval_json(f"{home}.programs.codex.settings.model_reasoning_effort"),
+                    "high",
+                )
                 self.assertIs(
                     eval_json(f"{home}.programs.codex.settings.features.js_repl"),
                     True,

@@ -77,7 +77,7 @@ in
     enableMcpIntegration = true;
     settings = {
       model = "gpt-6.1-terra";
-      model_reasoning_effort = "medium";
+      model_reasoning_effort = "high";
       personality = "pragmatic";
       features.js_repl = true;
     };
