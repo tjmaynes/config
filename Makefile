@@ -39,7 +39,7 @@ build-gaia:
 	$(NIX) build .#darwinConfigurations.gaia.system --no-link
 
 bootstrap:
-	sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin/nix-darwin-26.05#darwin-rebuild -- switch --flake .#gaia
+	sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin/nix-darwin-26.11#darwin-rebuild -- switch --flake .#gaia
 
 deploy:
 	sudo darwin-rebuild switch --flake .#gaia

@@ -15,15 +15,15 @@ class SharedSourceTests(unittest.TestCase):
             flake,
         )
         self.assertIn(
-            'nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";',
+            'nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";',
             flake,
         )
         self.assertIn(
-            'url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";',
+            'url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";',
             flake,
         )
         self.assertIn(
-            'url = "github:nix-community/home-manager/master";',
+            'url = "github:nix-community/home-manager/release-26.11";',
             flake,
         )
         self.assertIn(
