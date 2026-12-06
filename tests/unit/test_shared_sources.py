@@ -31,7 +31,7 @@ class SharedSourceTests(unittest.TestCase):
             flake,
         )
         self.assertIn('llm-agents.url = "github:numtide/llm-agents.nix";', flake)
-        source = (HOME / "ai.nix").read_text()
+        source = (HOME / "ai/default.nix").read_text()
         self.assertIn("package = aiPackages.codex;", source)
 
     def test_emacs_configures_portable_note_taking(self):

@@ -34,7 +34,7 @@ class CodexHomeTests(unittest.TestCase):
 
     def test_global_instructions_are_installed_for_each_host(self):
         expected = (
-            Path(__file__).resolve().parents[2] / "modules/common/home/files/context.md"
+            Path(__file__).resolve().parents[2] / "modules/common/home/ai/context.md"
         ).read_text()
         for host, config in HOSTS.items():
             home = f"{config}.{USER}"
@@ -69,6 +69,9 @@ class CodexHomeTests(unittest.TestCase):
             with self.subTest(host=host):
                 command = eval_json(f"{home}.programs.mcp.servers.rea.command")
                 self.assertTrue(command.endswith("/bin/rea"))
+                packages = eval_json(f"{home}.home.packages", apply=PACKAGE_PNAMES)
+                self.assertIn("rea-agents", packages)
+                self.assertIn("frida-tools", packages)
                 self.assertEqual(
                     eval_json(f"{home}.programs.mcp.servers.rea.args"), ["mcp"]
                 )

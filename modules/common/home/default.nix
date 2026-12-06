@@ -6,7 +6,7 @@
 }:
 {
   imports = [
-    ./ai.nix
+    ./ai
     ./emacs.nix
     ./git.nix
     ./gnupg.nix

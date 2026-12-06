@@ -185,7 +185,7 @@ when a `*-current` release moves. Activation is required before the tools appear
 on PATH.
 
 Home Manager also links the global Codex instructions from
-[`modules/common/home/files/context.md`](modules/common/home/files/context.md)
+[`modules/common/home/ai/context.md`](modules/common/home/ai/context.md)
 to `~/.codex/AGENTS.md` on Gaia. Edit the repository file to update
 them. A pre-existing unmanaged file at that destination can block activation;
 review and move it aside before activating. A `~/.codex/AGENTS.override.md`

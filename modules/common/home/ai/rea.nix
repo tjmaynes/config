@@ -1,13 +1,5 @@
-{
-  lib,
-  llm-agents,
-  pkgs,
-  skillRepos,
-  ...
-}:
+{ lib, pkgs, ... }:
 let
-  agentSkills = import ../../../lib/agent-skills.nix { inherit lib; };
-  aiPackages = llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
   rea = pkgs.buildNpmPackage rec {
     pname = "rea-agents";
     version = "6.9.0";
@@ -48,49 +40,16 @@ let
   };
 in
 {
-  imports = [ ./ai/last30days.nix ];
-
-  home.file =
-    lib.mapAttrs (
-      name: file:
-      file
-      // {
-        onChange = "echo ${lib.escapeShellArg "Installed or updated agent skill: ${baseNameOf name}"}";
-      }
-    ) (agentSkills.buildHomeFiles skillRepos)
-    // {
-      ".agents/skills/reverse-engineer-anything".source =
-        "${rea}/lib/node_modules/rea-agents/skills/reverse-engineer-anything";
-    };
+  home.file.".agents/skills/reverse-engineer-anything".source =
+    "${rea}/lib/node_modules/rea-agents/skills/reverse-engineer-anything";
 
   home.packages = [
     rea
     pkgs.frida-tools
   ];
 
-  programs.codex = {
-    enable = true;
-    package = aiPackages.codex;
-    context = ./files/context.md;
-    mutableSettings = true;
-    enableMcpIntegration = true;
-    settings = {
-      model = "gpt-6.1-terra";
-      model_reasoning_effort = "high";
-      personality = "pragmatic";
-      features.js_repl = true;
-    };
-  };
-
-  programs.mcp = {
-    enable = true;
-    servers = {
-      home-assistant.url = "https://home.example.invalid/api/mcp";
-      rea = {
-        command = "${rea}/bin/rea";
-        args = [ "mcp" ];
-      };
-      playwright.command = "${pkgs.playwright-mcp}/bin/playwright-mcp";
-    };
+  programs.mcp.servers.rea = {
+    command = "${rea}/bin/rea";
+    args = [ "mcp" ];
   };
 }
