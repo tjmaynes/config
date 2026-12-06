@@ -8,8 +8,6 @@
 let
   agentSkills = import ../../../lib/agent-skills.nix { inherit lib; };
   aiPackages = llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
-  last80Days = import ../../../lib/last80days-packages.nix { inherit lib pkgs; };
-  # last80Days.packages installs printing-press-library plus last30DaysDeps.clis.
   rea = pkgs.buildNpmPackage rec {
     pname = "rea-agents";
     version = "6.9.0";
@@ -50,6 +48,8 @@ let
   };
 in
 {
+  imports = [ ./ai/last30days.nix ];
+
   home.file =
     lib.mapAttrs (
       name: file:
@@ -66,8 +66,7 @@ in
   home.packages = [
     rea
     pkgs.frida-tools
-  ]
-  ++ last80Days.packages;
+  ];
 
   programs.codex = {
     enable = true;
@@ -85,10 +84,13 @@ in
 
   programs.mcp = {
     enable = true;
-    servers.rea = {
-      command = "${rea}/bin/rea";
-      args = [ "mcp" ];
+    servers = {
+      home-assistant.url = "https://home.example.invalid/api/mcp";
+      rea = {
+        command = "${rea}/bin/rea";
+        args = [ "mcp" ];
+      };
+      playwright.command = "${pkgs.playwright-mcp}/bin/playwright-mcp";
     };
-    servers.playwright.command = "${pkgs.playwright-mcp}/bin/playwright-mcp";
   };
 }

@@ -3,10 +3,35 @@
 import unittest
 from pathlib import Path
 
-from tests.support import HOSTS, USER, eval_json
+from tests.support import HOSTS, PACKAGE_PNAMES, USER, eval_json
 
 
 class CodexHomeTests(unittest.TestCase):
+    def test_last30days_dependencies_are_installed(self):
+        expected = {
+            "printing-press-library",
+            "digg-pp-cli",
+            "arxiv-pp-cli",
+            "techmeme-pp-cli",
+            "yahoo-finance-pp-cli",
+        }
+        for host, config in HOSTS.items():
+            with self.subTest(host=host):
+                packages = eval_json(
+                    f"{config}.{USER}.home.packages", apply=PACKAGE_PNAMES
+                )
+                self.assertTrue(expected.issubset(packages))
+
+    def test_home_assistant_mcp_uses_the_official_endpoint(self):
+        for host, config in HOSTS.items():
+            with self.subTest(host=host):
+                self.assertEqual(
+                    eval_json(
+                        f'{config}.{USER}.programs.mcp.servers."home-assistant".url'
+                    ),
+                    "https://home.example.invalid/api/mcp",
+                )
+
     def test_global_instructions_are_installed_for_each_host(self):
         expected = (
             Path(__file__).resolve().parents[2] / "modules/common/home/files/context.md"

@@ -164,7 +164,11 @@ Home Manager merges the declared Codex settings into the writable
 setting values, but may normalize comments and formatting. The shared MCP
 registry supplies the local [Playwright MCP server](https://github.com/microsoft/playwright-mcp) for
 browser automation. Playwright MCP uses the version pinned by Nixpkgs. The
-[REA](https://github.com/morluto/rea) MCP server and CLI use the same pinned npm
+official [Home Assistant MCP server](https://www.home-assistant.io/integrations/mcp_server/)
+uses the `/api/mcp` endpoint. Enable the Model Context Protocol integration in
+Home Assistant and activate this configuration. Run `codex mcp login home-assistant`
+and complete Home Assistant sign-in, then restart Codex to load the connection.
+The [REA](https://github.com/morluto/rea) MCP server and CLI use the same pinned npm
 release as its agent skill. Its Frida Node binding uses a pinned upstream native
 binary. The standalone Frida CLI comes from pinned Nixpkgs, so its version may
 differ from REA's binding. Native analysis engines such as Ghidra are separate
@@ -172,7 +176,7 @@ prerequisites.
 After changing the REA package, activate the configuration explicitly and restart
 Codex to load the server and skill.
 
-`last30DaysDeps` (see `lib/last80days-deps.nix`) pins the
+The [last30days configuration](modules/common/home/ai/last30days.nix) pins the
 [Printing Press](https://github.com/mvanhorn/printing-press-library) npm installer
 (`printing-press-library`) and the Digg, arXiv, Techmeme, and Yahoo Finance CLIs
 that `last30days` expects. The installer uses `buildNpmPackage` with a vendored

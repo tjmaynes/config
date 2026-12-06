@@ -1,6 +1,11 @@
-{ lib, pkgs }:
+{ lib, pkgs, ... }:
 let
-  last30DaysDeps = import ./last80days-deps.nix;
+  clis = [
+    "digg-pp-cli"
+    "arxiv-pp-cli"
+    "techmeme-pp-cli"
+    "yahoo-finance-pp-cli"
+  ];
 
   platformSuffix =
     {
@@ -80,9 +85,8 @@ let
     };
   };
 
-  cliPackages = map mkCli last30DaysDeps.clis;
+  cliPackages = map mkCli clis;
 in
 {
-  inherit last30DaysDeps printingPressLibrary cliPackages;
-  packages = [ printingPressLibrary ] ++ cliPackages;
+  home.packages = [ printingPressLibrary ] ++ cliPackages;
 }

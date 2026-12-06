@@ -34,29 +34,6 @@ class SharedSourceTests(unittest.TestCase):
         source = (HOME / "ai.nix").read_text()
         self.assertIn("package = aiPackages.codex;", source)
 
-    def test_last80days_deps_catalog(self):
-        catalog = (ROOT / "lib/last80days-deps.nix").read_text()
-        packages = (ROOT / "lib/last80days-packages.nix").read_text()
-        source = (HOME / "ai.nix").read_text()
-
-        self.assertIn("npmPackages", catalog)
-        self.assertIn("@mvanhorn/printing-press-library", catalog)
-        self.assertIn("printing-press-library", packages)
-        self.assertIn("buildNpmPackage", packages)
-        self.assertIn("last30DaysDeps", source)
-        self.assertIn("last80Days.packages", source)
-        self.assertIn("printing-press-library", source)
-
-        for cli in (
-            "digg-pp-cli",
-            "arxiv-pp-cli",
-            "techmeme-pp-cli",
-            "yahoo-finance-pp-cli",
-        ):
-            with self.subTest(cli=cli):
-                self.assertIn(cli, catalog)
-                self.assertIn(cli, packages)
-
     def test_emacs_configures_portable_note_taking(self):
         source = (HOME / "emacs.nix").read_text()
         for text in (
