@@ -40,7 +40,6 @@ in
   programs.mcp = {
     enable = true;
     servers = {
-      home-assistant.url = "https://home.example.invalid/api/mcp";
       playwright.command = "${pkgs.playwright-mcp}/bin/playwright-mcp";
     };
   };
