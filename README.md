@@ -154,6 +154,11 @@ stopped machine, use `podman machine start`. Check the connection with
 
 ## Rollback
 
+Every Sunday at 03:15 local time, Gaia's nix-darwin LaunchDaemon runs
+`nix-collect-garbage -d` as root. It deletes all old generations of the
+profiles it finds, then frees unreferenced store paths. If you need to roll
+back to a previous generation, do so before the next cleanup.
+
 Use the native system manager rollback and generation selection tools. Review
 the generation before activating a rollback; this repository does not automate
 reboot or rollback activation.

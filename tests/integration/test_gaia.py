@@ -27,6 +27,17 @@ class GaiaTests(unittest.TestCase):
         self.assertIs(config["RunAtLoad"], True)
         self.assertIs(config["KeepAlive"], False)
 
+    def test_nix_garbage_collection_runs_weekly_as_root(self):
+        daemon = eval_json(f"{CONFIG}.launchd.daemons.nix-gc")
+        self.assertTrue(daemon["command"].endswith("/bin/nix-collect-garbage -d"))
+        config = daemon["serviceConfig"]
+        self.assertIn(config["UserName"], (None, "root"))
+        self.assertIs(config["RunAtLoad"], False)
+        self.assertEqual(
+            config["StartCalendarInterval"],
+            [{"Weekday": 7, "Hour": 3, "Minute": 15, "Day": None, "Month": None}],
+        )
+
     def test_mail_sync_runs_nightly_in_the_user_environment(self):
         agent = eval_json(f"{HOME}.launchd.agents.sync-icloud-mail")
         self.assertIs(agent["enable"], True)
