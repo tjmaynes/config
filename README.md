@@ -142,6 +142,16 @@ make deploy      # subsequent activations
 the first successful activation. Home Manager reports each managed agent skill
 that is installed or updated during activation.
 
+## Containers on Gaia
+
+Home Manager installs the Podman CLI from Nixpkgs. You manage the Linux VM
+directly so activation leaves existing machines and their data alone.
+
+Run `podman machine list` to check the VM. If none exists, create and start
+the default machine once with `podman machine init --now`. For an existing
+stopped machine, use `podman machine start`. Check the connection with
+`podman info` and stop the VM with `podman machine stop` when finished.
+
 ## Rollback
 
 Use the native system manager rollback and generation selection tools. Review

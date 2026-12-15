@@ -11,6 +11,7 @@
     jq
     openssh
     pandoc
+    podman
     shfmt
     tree
   ];

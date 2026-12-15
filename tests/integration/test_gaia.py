@@ -133,6 +133,13 @@ class GaiaTests(unittest.TestCase):
                 self.assertIn(package, packages)
         self.assertNotIn("google-chrome", packages)
 
+    def test_podman_is_installed_without_managing_user_machines(self):
+        packages = eval_json(f"{HOME}.home.packages", apply=PACKAGE_PNAMES)
+        self.assertIn("podman", packages)
+        self.assertIs(eval_json(f"{HOME}.services.podman.enable"), False)
+        brews = eval_json(f"{CONFIG}.homebrew.brews")
+        self.assertNotIn("podman", [brew["name"] for brew in brews])
+
     def test_homebrew_casks(self):
         casks = eval_json(f"{CONFIG}.homebrew.casks")
         self.assertEqual(
@@ -141,7 +148,6 @@ class GaiaTests(unittest.TestCase):
                 "blender",
                 "chatgpt",
                 "display-pilot",
-                "docker-desktop",
                 "google-chrome",
                 "signal",
                 "steam",
