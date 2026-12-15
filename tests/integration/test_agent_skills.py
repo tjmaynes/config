@@ -37,7 +37,7 @@ class AgentSkillsTests(unittest.TestCase):
     def test_hosts_link_skills_from_locked_sources(self):
         for repository, subdir, skills in (
             ("superpowers", "skills", ("brainstorming",)),
-            ("tjmaynes-skills", "skills", ("agent-context-generator",)),
+            ("tjmaynes-skills", "skills", ("agentsmd-generator",)),
             ("mattpocock-skills", "skills/productivity", ("grill-me", "grilling")),
             ("addyosmani-agent-skills", "skills", ("interview-me",)),
             ("last30days-skill", "skills", ("last30days",)),
