@@ -12,6 +12,16 @@ from tests.support import (
 
 
 class CommonHomeTests(unittest.TestCase):
+    def test_shell_and_git_use_vi(self):
+        for host, config in HOSTS.items():
+            home = f"{config}.{USER}"
+            with self.subTest(host=host):
+                self.assertEqual(
+                    eval_json(f"{home}.home.sessionVariables.EDITOR"), "vi"
+                )
+                git = eval_json(f"{home}.programs.git.iniContent")
+                self.assertEqual(git["core"]["editor"], "vi")
+
     def test_editors_and_platform_ghostty_packages(self):
         for host, config in HOSTS.items():
             home = f"{config}.{USER}"

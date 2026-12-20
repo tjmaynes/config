@@ -1,4 +1,4 @@
-{ identity, ... }:
+{ config, identity, ... }:
 {
   programs.git = {
     enable = true;
@@ -7,7 +7,7 @@
       user.name = identity.fullName;
       user.email = identity.email;
       init.defaultBranch = "main";
-      core.editor = "vi";
+      core.editor = config.home.sessionVariables.EDITOR;
       gpg.program = "gpg2";
       merge.conflictStyle = "zdiff3";
       pull.rebase = true;

@@ -20,6 +20,7 @@
   home = {
     inherit (identity) username;
     inherit (user) homeDirectory;
+    sessionVariables.EDITOR = lib.mkDefault "vi";
     stateVersion = lib.mkDefault "22.05";
   };
 

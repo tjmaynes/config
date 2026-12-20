@@ -10,13 +10,9 @@
     ./vscode.nix
   ];
 
-  home = {
-    sessionVariables.EDITOR = lib.mkDefault "code";
-
-    activation.ensureScreencaptureDirectory = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      run mkdir -p -- "${user.homeDirectory}/workspace/screencaptures"
-    '';
-  };
+  home.activation.ensureScreencaptureDirectory = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run mkdir -p -- "${user.homeDirectory}/workspace/screencaptures"
+  '';
 
   programs = {
     mpv.enable = true;
