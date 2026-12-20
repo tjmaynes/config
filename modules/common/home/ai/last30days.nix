@@ -17,23 +17,23 @@ let
     .${pkgs.stdenv.hostPlatform.system}
       or (throw "last30DaysDeps: unsupported system ${pkgs.stdenv.hostPlatform.system}");
 
-  # Hashes from each CLI's GitHub release checksums.txt (sha256).
+  # GitHub release asset digests; upstream can replace assets under current tags.
   cliHashes = {
     digg-pp-cli = {
-      darwin-arm64 = "sha256-8gch0xJGDFRQu/WZV6ZDHIULzLfUYxGux/mgo3kBnys=";
-      linux-amd64 = "sha256-hKzGfKEOGkHnLQGpqmv4uY5JtIEy2slSkwbJZXnDLRY=";
+      darwin-arm64 = "sha256-GOkjd4+2PT45YNazOEpLFEUJN1wVJqiu6xBbg5x1y8I=";
+      linux-amd64 = "sha256-nfM2wyXS/bALH0Eh/mlPdA8tIeqvKeK6dioFDdm1wI8=";
     };
     arxiv-pp-cli = {
       darwin-arm64 = "sha256-Objh9toqbSNyP0hGpKBqUNeYzQTrXvq4hRdA09TXQRg=";
       linux-amd64 = "sha256-Wel8WMzIq5J5tMoFn+qwuzeNua4Ko23CdqXFDVzqWoQ=";
     };
     techmeme-pp-cli = {
-      darwin-arm64 = "sha256-gSuOXESR3MS6YheBK70Zu5CrZVE8sPX/FYhxOU5ulbA=";
-      linux-amd64 = "sha256-xJv7oMQIJ3f3flxlC6g2plDdrXVzTZyEbXwRWy0feZ0=";
+      darwin-arm64 = "sha256-fwvv48KVXXHzQP7p4e8bh8kBqNJLXsWYN8Z1er31SHw=";
+      linux-amd64 = "sha256-YWa5uR7L0yxwtwprzSQhlnlD8hPEjto0a2vBiCXqHGQ=";
     };
     yahoo-finance-pp-cli = {
-      darwin-arm64 = "sha256-IiWjFjGTBLJEd3uH9L15YNz6128+uZKUPj+feyN0DdY=";
-      linux-amd64 = "sha256-RCYhF7cjhZiz4cqzZBJzFeXBUJ0Di7Tdgg2ojc+Mj3Y=";
+      darwin-arm64 = "sha256-VeVmNFqSb3Rq9oKZwVU+6DpJFzYHLbQTjOMZhoYpKuE=";
+      linux-amd64 = "sha256-ISz+jYWz5X2VVXSTim7sAbNFudx2aruSPR8IqG8ES0I=";
     };
   };
 
