@@ -124,6 +124,10 @@ class ReadOnlyMailTests(unittest.TestCase):
                         self.assertIn(line, lines)
                 self.assertRegex(
                     text,
+                    r"(?m)^pythonfile = /nix/store/[a-z0-9]{32}-[^/\n]+\.py$",
+                )
+                self.assertRegex(
+                    text,
                     r"(?m)^sslcacertfile = /nix/store/.*/etc/ssl/certs/ca-bundle.crt$",
                 )
                 self.assertNotRegex(text, r"(?m)^remotepass =")

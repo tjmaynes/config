@@ -7,6 +7,15 @@
 }:
 let
   mailboxDirectory = "${user.homeDirectory}/workspace/mailbox";
+  # A stable symlink can reuse stale bytecode when Nix files have equal sizes and timestamps.
+  offlineimapCredentials = pkgs.writeText "offlineimap-credentials.py" ''
+    import subprocess
+
+    def get_password():
+        return subprocess.check_output(
+            ["${pkgs.pass}/bin/pass", "show", "mail/icloud/tj@tjmaynes.com"], text=True
+        ).strip()
+  '';
   syncICloudMail = pkgs.writeShellApplication {
     name = "sync-icloud-mail";
     runtimeInputs = [
@@ -61,7 +70,7 @@ in
       ".config/offlineimap/config".text = ''
         [general]
         accounts = iCloud
-        pythonfile = ${user.homeDirectory}/.config/offlineimap/credentials.py
+        pythonfile = ${offlineimapCredentials}
 
         [Account iCloud]
         localrepository = iCloud-Local
@@ -80,15 +89,6 @@ in
         sslcacertfile = ${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt
         readonly = true
         remotepasseval = get_password()
-      '';
-
-      ".config/offlineimap/credentials.py".text = ''
-        import subprocess
-
-        def get_password():
-            return subprocess.check_output(
-                ["${pkgs.pass}/bin/pass", "show", "mail/icloud/tj@tjmaynes.com"], text=True
-            ).strip()
       '';
 
       ".mutt/muttrc".text = ''
