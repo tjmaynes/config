@@ -4,6 +4,7 @@
     aspell
     bat
     curl
+    docling
     ffmpeg
     gh
     gnupg

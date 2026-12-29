@@ -71,6 +71,7 @@ class CommonHomeTests(unittest.TestCase):
             with self.subTest(host=host, package="vagrant"):
                 self.assertNotIn("vagrant", packages)
             for package in (
+                "docling",
                 "vscode",
                 "offlineimap",
                 "mutt",
