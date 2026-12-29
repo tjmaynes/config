@@ -17,4 +17,7 @@ jobs:
       - run: make lint
       - run: make test
       - run: make eval
+      # GitHub's archive redirect can rate-limit shared runner IPs. Verify the
+      # same locked source through its direct archive endpoint before building.
+      - run: nix --extra-experimental-features 'nix-command flakes' develop --command python scripts/prefetch_hermes_source.py
       - run: make build

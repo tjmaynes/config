@@ -2,16 +2,16 @@ NIX := nix --extra-experimental-features 'nix-command flakes'
 
 format:
 	$(NIX) fmt -- $$(find . -type f -name '*.nix' -not -path './.git/*' -print | sort)
-	$(NIX) develop --command ruff format --config tests/pyproject.toml tests
+	$(NIX) develop --command ruff format --config tests/pyproject.toml tests scripts
 
 format-check:
 	$(NIX) develop --command nixfmt --check $$(find . -type f -name '*.nix' -not -path './.git/*' -print | sort)
-	$(NIX) develop --command ruff format --check --config tests/pyproject.toml tests
+	$(NIX) develop --command ruff format --check --config tests/pyproject.toml tests scripts
 
 lint:
 	$(NIX) develop --command statix check .
 	$(NIX) develop --command deadnix --fail .
-	$(NIX) develop --command ruff check --config tests/pyproject.toml tests
+	$(NIX) develop --command ruff check --config tests/pyproject.toml tests scripts
 	$(NIX) develop --command actionlint
 
 test:
