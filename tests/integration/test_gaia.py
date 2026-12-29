@@ -2,7 +2,14 @@
 
 import unittest
 
-from tests.support import HOSTS, PACKAGE_PNAMES, USER, eval_json, eval_raw
+from tests.support import (
+    HOSTS,
+    PACKAGE_NAMES,
+    PACKAGE_PNAMES,
+    USER,
+    eval_json,
+    eval_raw,
+)
 
 CONFIG = HOSTS["gaia"]
 HOME = f"{CONFIG}.{USER}"
@@ -143,6 +150,14 @@ class GaiaTests(unittest.TestCase):
             with self.subTest(package=package):
                 self.assertIn(package, packages)
         self.assertNotIn("google-chrome", packages)
+
+    def test_hermes_desktop_is_managed_by_home_manager(self):
+        packages = eval_json(f"{HOME}.home.packages", apply=PACKAGE_PNAMES)
+        self.assertIn("hermes-desktop", packages)
+        names = eval_json(f"{HOME}.home.packages", apply=PACKAGE_NAMES)
+        self.assertTrue(any(name.startswith("hermes-agent-") for name in names))
+        casks = eval_json(f"{CONFIG}.homebrew.casks")
+        self.assertNotIn("hermes-desktop", [cask["name"] for cask in casks])
 
     def test_podman_is_installed_without_managing_user_machines(self):
         packages = eval_json(f"{HOME}.home.packages", apply=PACKAGE_PNAMES)

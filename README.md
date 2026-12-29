@@ -170,6 +170,13 @@ outside this repository and outside the Nix store.
 
 ## Codex and MCP connections
 
+Gaia installs [Hermes Desktop](https://hermesagent.com/docs/user-guide/desktop)
+and the `hermes` CLI from the locked `llm-agents.nix` input. The app uses the
+same pinned Hermes runtime as the CLI. After activation, open Hermes from
+Applications or run `hermes` in a terminal, and complete model provider setup;
+keep credentials outside this repository and the Nix store. Home Manager does
+not configure a Hermes gateway service.
+
 Codex comes from the locked `llm-agents.nix` input. Nixpkgs, nix-darwin,
 and Home Manager track their 26.11 release branches, with exact revisions pinned
 in `flake.lock`. Home Manager provides native Codex support.

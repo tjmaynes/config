@@ -15,6 +15,8 @@ in
     ./rea.nix
   ];
 
+  home.packages = [ aiPackages.hermes-agent ];
+
   home.file = lib.mapAttrs (
     name: file:
     file
