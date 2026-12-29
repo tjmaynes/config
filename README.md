@@ -183,6 +183,15 @@ other Hermes settings remain user-managed in `~/.hermes/config.yaml`. The
 Freefall entry is declared in the Darwin module, while Playwright and REA come
 from Home Manager's shared MCP registry. Update these entries in this repository.
 
+Gaia also includes the slim Hindsight server from `llm-agents.nix`. Its Nix
+package does not include local embedding or reranking models. It is installed
+in preparation for a separate local model server, but no Hindsight service or
+Hermes memory provider is configured yet. Completing the setup requires a
+PostgreSQL database, endpoints and models for the LLM, embeddings and
+reranking, and a compatible Hermes plugin runtime. A chat-completion endpoint
+alone does not supply the embedding and reranking APIs. Keep credentials
+outside this repository and the Nix store.
+
 After activation, restart Hermes and run `hermes skills list` to check that
 the skills in `~/.agents/skills` are available. A project or Hermes-local skill
 with the same name takes precedence over the shared version. Hermes-created

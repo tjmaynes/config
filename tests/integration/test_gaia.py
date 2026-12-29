@@ -160,6 +160,10 @@ class GaiaTests(unittest.TestCase):
         casks = eval_json(f"{CONFIG}.homebrew.casks")
         self.assertNotIn("hermes-desktop", [cask["name"] for cask in casks])
 
+    def test_hindsight_is_managed_by_home_manager(self):
+        packages = eval_json(f"{HOME}.home.packages", apply=PACKAGE_PNAMES)
+        self.assertIn("hindsight", packages)
+
     def test_freefall_is_available_to_hermes(self):
         packages = eval_json(
             f"{CONFIG}.environment.systemPackages", apply=PACKAGE_PNAMES
