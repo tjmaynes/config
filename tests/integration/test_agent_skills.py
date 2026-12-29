@@ -2,8 +2,36 @@
 
 import json
 import unittest
+from functools import cache
 
-from tests.support import HOSTS, ROOT, USER, eval_json, run_nix
+from tests.support import HOSTS, ROOT, USER, run_nix
+
+
+@cache
+def skill_snapshot(host):
+    expression = f"""
+      let
+        flake = builtins.getFlake {json.dumps(str(ROOT))};
+        files = flake.darwinConfigurations.{host}.config.{USER}.home.file;
+        repos = [ "superpowers" "tjmaynes-skills" "mattpocock-skills"
+                  "addyosmani-agent-skills" "last30days-skill" "archify" "humanizer" ];
+        skills = [ "brainstorming" "agentsmd-generator" "grill-me" "grilling"
+                   "interview-me" "last30days" "archify" "humanizer" ];
+      in {{
+        sources = builtins.listToAttrs (map (name: {{
+          inherit name;
+          value = flake.inputs.${{name}}.outPath;
+        }}) repos);
+        files = builtins.listToAttrs (map (name: {{
+          inherit name;
+          value = {{
+            source = toString files.".agents/skills/${{name}}".source;
+            onChange = files.".agents/skills/${{name}}".onChange;
+          }};
+        }}) skills);
+      }}
+    """
+    return json.loads(run_nix("eval", "--impure", "--json", "--expr", expression))
 
 
 class AgentSkillsTests(unittest.TestCase):
@@ -43,45 +71,28 @@ class AgentSkillsTests(unittest.TestCase):
             ("last30days-skill", "skills", ("last30days",)),
             ("archify", ".", ("archify",)),
         ):
-            source = run_nix(
-                "eval",
-                "--impure",
-                "--raw",
-                "--expr",
-                f"(builtins.getFlake {json.dumps(str(ROOT))}).inputs.{repository}.outPath",
-            )
-            for host, config in HOSTS.items():
+            for host in HOSTS:
+                snapshot = skill_snapshot(host)
+                source = snapshot["sources"][repository]
                 for skill in skills:
                     with self.subTest(host=host, repository=repository, skill=skill):
                         self.assertEqual(
-                            eval_json(
-                                f'{config}.{USER}.home.file.".agents/skills/{skill}".source'
-                            ),
+                            snapshot["files"][skill]["source"],
                             f"{source}/{subdir}/{skill}",
                         )
 
     def test_hosts_link_root_skill_from_locked_source(self):
-        source = run_nix(
-            "eval",
-            "--impure",
-            "--raw",
-            "--expr",
-            f"(builtins.getFlake {json.dumps(str(ROOT))}).inputs.humanizer.outPath",
-        )
-        for host, config in HOSTS.items():
+        for host in HOSTS:
             with self.subTest(host=host):
+                snapshot = skill_snapshot(host)
                 self.assertEqual(
-                    eval_json(
-                        f'{config}.{USER}.home.file.".agents/skills/humanizer".source'
-                    ),
-                    source,
+                    snapshot["files"]["humanizer"]["source"],
+                    snapshot["sources"]["humanizer"],
                 )
 
     def test_managed_skills_report_changes_during_activation(self):
-        for host, config in HOSTS.items():
+        for host in HOSTS:
             for skill in ("brainstorming", "humanizer"):
                 with self.subTest(host=host, skill=skill):
-                    hook = eval_json(
-                        f'{config}.{USER}.home.file.".agents/skills/{skill}".onChange'
-                    )
+                    hook = skill_snapshot(host)["files"][skill]["onChange"]
                     self.assertIn(f"Installed or updated agent skill: {skill}", hook)

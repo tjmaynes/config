@@ -7,6 +7,21 @@ from tests.support import ROOT
 
 
 class RepositoryTests(unittest.TestCase):
+    def test_flake_lock_references_existing_root_inputs(self):
+        lock = json.loads((ROOT / "flake.lock").read_text())
+        self.assertEqual(lock["version"], 7)
+        nodes = lock["nodes"]
+        self.assertIn(lock["root"], nodes)
+        inputs = nodes[lock["root"]]["inputs"]
+        for name, node in inputs.items():
+            with self.subTest(input=name):
+                if isinstance(node, list):
+                    self.assertTrue(node)
+                    self.assertTrue(all(isinstance(part, str) for part in node))
+                    self.assertIn(node[0], inputs)
+                else:
+                    self.assertIn(node, nodes)
+
     def test_make_uses_current_command_names(self):
         makefile = (ROOT / "Makefile").read_text()
         self.assertRegex(makefile, r"(?m)^format:")
