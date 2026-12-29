@@ -4,12 +4,25 @@
   user,
   ...
 }:
+let
+  freefall = pkgs.callPackage ./packages/freefall.nix { };
+in
 {
   imports = [
     ../common/config.nix
   ];
 
   environment = {
+    etc."hermes/config.yaml".text = builtins.toJSON {
+      mcp_servers.freefall = {
+        command = "${freefall}/Applications/Freefall.app/Contents/Resources/brain/python/bin/python3";
+        args = [
+          "-m"
+          "freefall.cli"
+          "mcp"
+        ];
+      };
+    };
     shells = with pkgs; [ zsh ];
     systemPath = lib.mkOrder 1100 [
       "/opt/homebrew/bin"
@@ -19,6 +32,7 @@
       ghostty-bin
       obsidian
       bitwarden-desktop
+      freefall
     ];
     pathsToLink = [ "/Applications" ];
   };

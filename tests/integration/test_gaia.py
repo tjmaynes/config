@@ -1,5 +1,6 @@
 """Gaia contracts remain evaluation-only so they can run on Linux."""
 
+import json
 import unittest
 
 from tests.support import (
@@ -158,6 +159,19 @@ class GaiaTests(unittest.TestCase):
         self.assertTrue(any(name.startswith("hermes-agent-") for name in names))
         casks = eval_json(f"{CONFIG}.homebrew.casks")
         self.assertNotIn("hermes-desktop", [cask["name"] for cask in casks])
+
+    def test_freefall_is_available_to_hermes(self):
+        packages = eval_json(
+            f"{CONFIG}.environment.systemPackages", apply=PACKAGE_PNAMES
+        )
+        self.assertIn("freefall-app", packages)
+        config = eval_raw(f'{CONFIG}.environment.etc."hermes/config.yaml".text')
+        server = json.loads(config)["mcp_servers"]["freefall"]
+        self.assertIn(
+            "freefall-app-0.4.0/Applications/Freefall.app/", server["command"]
+        )
+        self.assertTrue(server["command"].endswith("/brain/python/bin/python3"))
+        self.assertEqual(server["args"], ["-m", "freefall.cli", "mcp"])
 
     def test_podman_is_installed_without_managing_user_machines(self):
         packages = eval_json(f"{HOME}.home.packages", apply=PACKAGE_PNAMES)

@@ -175,7 +175,24 @@ and the `hermes` CLI from the locked `llm-agents.nix` input. The app uses the
 same pinned Hermes runtime as the CLI. After activation, open Hermes from
 Applications or run `hermes` in a terminal, and complete model provider setup;
 keep credentials outside this repository and the Nix store. Home Manager does
-not configure a Hermes gateway service.
+not configure a Hermes gateway service. Hermes's native managed scope reads
+the Freefall MCP entry from `/etc/hermes/config.yaml`; other Hermes settings
+remain user-managed in `~/.hermes/config.yaml`. Update the Freefall entry in
+this repository rather than in Hermes.
+
+Gaia installs the pinned Apple Silicon release of
+[Freefall](https://github.com/walidboulanouar/freefall), using its bundled
+Python runtime for Hermes's local MCP server. The app is ad-hoc signed rather
+than notarized, and its version is pinned in `modules/darwin/packages/freefall.nix`.
+After explicitly deploying, open Freefall from Applications, complete provider
+setup, and grant the requested macOS privacy permissions. Start with a dry-run
+task in Hermes. For app-controlled actions, keep Freefall connected to its
+brain; without an app session, the MCP server only performs dry runs. Provider
+credentials belong in Freefall's Keychain setup or the process environment,
+never in this repository or the Nix store. Screen contents are sent to the
+provider selected in Freefall. Restart Hermes after activation to load the MCP
+server. If the app uses a non-default brain port, set the same `FREEFALL_PORT`
+for the MCP server before restarting Hermes.
 
 Codex comes from the locked `llm-agents.nix` input. Nixpkgs, nix-darwin,
 and Home Manager track their 26.11 release branches, with exact revisions pinned
