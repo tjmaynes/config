@@ -116,7 +116,9 @@ make format
 ```
 
 Checks never activate Gaia or mutate Homebrew. GitHub Actions runs formatting
-checks, lint, tests, and the Gaia evaluation and build on macOS.
+checks, lint, tests, and the Gaia evaluation and build on macOS. CI trusts the
+Numtide binary cache for the locked `llm-agents.nix` packages and prints build
+logs when building. This cache setting applies to the CI runner only.
 
 ## Build
 

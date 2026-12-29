@@ -33,6 +33,9 @@ class DocumentationTests(unittest.TestCase):
     def test_ci_installs_nix_without_activation(self):
         workflow = (ROOT / ".github/workflows/check.yml").read_text()
         self.assertIn("nix-installer-action", workflow)
+        self.assertIn("extra-substituters = https://cache.numtide.com", workflow)
+        self.assertIn("extra-trusted-public-keys = niks3.numtide.com-1:", workflow)
+        self.assertIn("--print-build-logs", workflow)
         self.assertNotRegex(workflow, "darwin-rebuild switch|nixos-rebuild switch")
 
     def test_extracted_server_files_are_absent(self):

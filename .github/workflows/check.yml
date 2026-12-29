@@ -13,6 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: NixOS/nix-installer-action@main
+        with:
+          extra-conf: |
+            extra-substituters = https://cache.numtide.com
+            extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
       - run: make format-check
       - run: make lint
       - run: make test
@@ -20,4 +24,4 @@ jobs:
       # GitHub's archive redirect can rate-limit shared runner IPs. Verify the
       # same locked source through its direct archive endpoint before building.
       - run: nix --extra-experimental-features 'nix-command flakes' develop --command python scripts/prefetch_hermes_source.py
-      - run: make build
+      - run: make build NIX="nix --extra-experimental-features 'nix-command flakes' --print-build-logs"
