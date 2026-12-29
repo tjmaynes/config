@@ -173,6 +173,25 @@ class GaiaTests(unittest.TestCase):
         self.assertTrue(server["command"].endswith("/brain/python/bin/python3"))
         self.assertEqual(server["args"], ["-m", "freefall.cli", "mcp"])
 
+    def test_hermes_uses_shared_skills_and_mcp_servers(self):
+        config = json.loads(
+            eval_raw(f'{CONFIG}.environment.etc."hermes/config.yaml".text')
+        )
+        self.assertEqual(
+            config["skills"]["external_dirs"], ["/Users/tjmaynes/.agents/skills"]
+        )
+        for name in ("playwright", "rea"):
+            with self.subTest(server=name):
+                server = config["mcp_servers"][name]
+                self.assertEqual(
+                    server["command"],
+                    eval_json(f"{HOME}.programs.mcp.servers.{name}.command"),
+                )
+                self.assertEqual(
+                    server.get("args", []),
+                    eval_json(f"{HOME}.programs.mcp.servers.{name}.args"),
+                )
+
     def test_podman_is_installed_without_managing_user_machines(self):
         packages = eval_json(f"{HOME}.home.packages", apply=PACKAGE_PNAMES)
         self.assertIn("podman", packages)

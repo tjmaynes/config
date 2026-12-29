@@ -178,9 +178,25 @@ same pinned Hermes runtime as the CLI. After activation, open Hermes from
 Applications or run `hermes` in a terminal, and complete model provider setup;
 keep credentials outside this repository and the Nix store. Home Manager does
 not configure a Hermes gateway service. Hermes's native managed scope reads
-the Freefall MCP entry from `/etc/hermes/config.yaml`; other Hermes settings
-remain user-managed in `~/.hermes/config.yaml`. Update the Freefall entry in
-this repository rather than in Hermes.
+the shared skills directory and MCP servers from `/etc/hermes/config.yaml`;
+other Hermes settings remain user-managed in `~/.hermes/config.yaml`. The
+Freefall entry is declared in the Darwin module, while Playwright and REA come
+from Home Manager's shared MCP registry. Update these entries in this repository.
+
+After activation, restart Hermes and run `hermes skills list` to check that
+the skills in `~/.agents/skills` are available. A project or Hermes-local skill
+with the same name takes precedence over the shared version. Hermes-created
+skills remain in its writable local skills directory. The shared directory is
+not itself a write-protection boundary, though Nix store-backed skills are
+read-only. Some skills depend on tools specific to another agent and may need
+adaptation before they work in Hermes.
+
+Hermes reads project `AGENTS.md` files but does not automatically read the
+global Codex instructions. Its global `~/.hermes/SOUL.md` is user-managed.
+To apply the same guidance globally, review and incorporate
+`modules/common/home/ai/context.md` into that file; repeat when the guidance
+changes. This manual copy preserves your existing Hermes personality but does
+not automatically synchronize future edits.
 
 Gaia installs the pinned Apple Silicon release of
 [Freefall](https://github.com/walidboulanouar/freefall), using its bundled

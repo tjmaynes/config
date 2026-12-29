@@ -142,7 +142,12 @@
       darwinConfigurations.gaia = nix-darwin.lib.darwinSystem {
         system = "aarch64-darwin";
         specialArgs = {
-          inherit identity skillRepos llm-agents;
+          inherit
+            home-manager
+            identity
+            skillRepos
+            llm-agents
+            ;
           user = gaiaUser;
           pkgsUnstable = unstableFor "aarch64-darwin";
         };
