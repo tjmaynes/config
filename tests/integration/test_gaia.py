@@ -1,6 +1,5 @@
 """Gaia contracts remain evaluation-only so they can run on Linux."""
 
-import json
 import unittest
 
 from tests.support import (
@@ -160,6 +159,35 @@ class GaiaTests(unittest.TestCase):
         casks = eval_json(f"{CONFIG}.homebrew.casks")
         self.assertNotIn("hermes-desktop", [cask["name"] for cask in casks])
 
+    def test_hermes_mobile_connector_is_installed_by_home_manager(self):
+        self.assertEqual(
+            eval_json(
+                f"{HOME}.services.hermes-agent.extraPlugins", apply=PACKAGE_NAMES
+            ),
+            ["hermes-mobile-app-connector"],
+        )
+        self.assertEqual(
+            eval_json(f"{HOME}.services.hermes-agent.settings.plugins.enabled"),
+            ["hermes-mobile-app-connector"],
+        )
+
+    def test_hermes_gateway_is_managed_by_home_manager(self):
+        self.assertIs(eval_json(f"{HOME}.services.hermes-agent.enable"), True)
+        agent = eval_json(f"{HOME}.launchd.agents.hermes-agent.config")
+        self.assertTrue(agent["ProgramArguments"][0].endswith("/bin/hermes"))
+        self.assertEqual(agent["ProgramArguments"][1:], ["gateway"])
+        self.assertEqual(
+            agent["EnvironmentVariables"]["HERMES_MANAGED"], "home-manager"
+        )
+        self.assertEqual(
+            eval_json(f"{HOME}.services.hermes-agent.settings.webapp"),
+            {"enabled": True, "host": "127.0.0.1", "port": 9120},
+        )
+        self.assertNotIn(
+            "hermes/config.yaml",
+            eval_json(f"{CONFIG}.environment.etc", apply="builtins.attrNames"),
+        )
+
     def test_hindsight_is_managed_by_home_manager(self):
         packages = eval_json(f"{HOME}.home.packages", apply=PACKAGE_PNAMES)
         self.assertIn("hindsight", packages)
@@ -169,8 +197,9 @@ class GaiaTests(unittest.TestCase):
             f"{CONFIG}.environment.systemPackages", apply=PACKAGE_PNAMES
         )
         self.assertIn("freefall-app", packages)
-        config = eval_raw(f'{CONFIG}.environment.etc."hermes/config.yaml".text')
-        server = json.loads(config)["mcp_servers"]["freefall"]
+        server = eval_json(
+            f"{HOME}.services.hermes-agent.settings.mcp_servers.freefall"
+        )
         self.assertIn(
             "freefall-app-0.4.0/Applications/Freefall.app/", server["command"]
         )
@@ -178,9 +207,7 @@ class GaiaTests(unittest.TestCase):
         self.assertEqual(server["args"], ["-m", "freefall.cli", "mcp"])
 
     def test_hermes_uses_shared_skills_and_mcp_servers(self):
-        config = json.loads(
-            eval_raw(f'{CONFIG}.environment.etc."hermes/config.yaml".text')
-        )
+        config = eval_json(f"{HOME}.services.hermes-agent.settings")
         self.assertEqual(
             config["skills"]["external_dirs"], ["/Users/tjmaynes/.agents/skills"]
         )

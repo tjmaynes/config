@@ -1,6 +1,4 @@
 {
-  config,
-  home-manager,
   lib,
   pkgs,
   user,
@@ -8,7 +6,6 @@
 }:
 let
   freefall = pkgs.callPackage ./packages/freefall.nix { };
-  mcp = import "${home-manager}/modules/lib/mcp.nix" { inherit lib; };
 in
 {
   imports = [
@@ -16,27 +13,6 @@ in
   ];
 
   environment = {
-    etc."hermes/config.yaml".text = builtins.toJSON {
-      skills.external_dirs = [ "${user.homeDirectory}/.agents/skills" ];
-      mcp_servers =
-        lib.mapAttrs (
-          name: server:
-          mcp.transformMcpServer {
-            inherit server;
-            extraTransforms = [ (mcp.wrapEnvFilesCommand { inherit pkgs name; }) ];
-          }
-        ) config.home-manager.users.${user.username}.programs.mcp.servers
-        // {
-          freefall = {
-            command = "${freefall}/Applications/Freefall.app/Contents/Resources/brain/python/bin/python3";
-            args = [
-              "-m"
-              "freefall.cli"
-              "mcp"
-            ];
-          };
-        };
-    };
     shells = with pkgs; [ zsh ];
     systemPath = lib.mkOrder 1100 [
       "/opt/homebrew/bin"

@@ -16,9 +16,9 @@ in
   ];
 
   home.packages = [
-    aiPackages.hermes-agent
     aiPackages.hindsight
-  ];
+  ]
+  ++ lib.optionals (!pkgs.stdenv.hostPlatform.isDarwin) [ aiPackages.hermes-agent ];
 
   home.file = lib.mapAttrs (
     name: file:

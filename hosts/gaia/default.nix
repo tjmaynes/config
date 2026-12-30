@@ -1,4 +1,5 @@
 {
+  home-manager,
   identity,
   llm-agents,
   pkgsUnstable,
@@ -25,6 +26,7 @@
     extraSpecialArgs = {
       inherit
         identity
+        home-manager
         llm-agents
         pkgsUnstable
         skillRepos

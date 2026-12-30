@@ -174,14 +174,56 @@ outside this repository and outside the Nix store.
 
 Gaia installs [Hermes Desktop](https://hermesagent.com/docs/user-guide/desktop)
 and the `hermes` CLI from the locked `llm-agents.nix` input. The app uses the
-same pinned Hermes runtime as the CLI. After activation, open Hermes from
-Applications or run `hermes` in a terminal, and complete model provider setup;
-keep credentials outside this repository and the Nix store. Home Manager does
-not configure a Hermes gateway service. Hermes's native managed scope reads
-the shared skills directory and MCP servers from `/etc/hermes/config.yaml`;
-other Hermes settings remain user-managed in `~/.hermes/config.yaml`. The
-Freefall entry is declared in the Darwin module, while Playwright and REA come
-from Home Manager's shared MCP registry. Update these entries in this repository.
+same pinned Hermes runtime as the CLI. Hermes's upstream Home Manager module
+manages the gateway, settings, and plugins. Its activation merges the declared
+settings into `~/.hermes/config.yaml`, preserving other keys; declared values,
+including the enabled-plugin list, take precedence. The module also sets the
+terminal working directory to the user's home by default. Existing credentials,
+sessions, and other state remain in the Hermes home directory and must stay out
+of the Nix store. Add configuration and plugins in `modules/darwin/hermes.nix`;
+Freefall is declared there, while Playwright and REA come from Home Manager's
+shared MCP registry. The previous `/etc/hermes/config.yaml` owner is removed.
+Managed mode blocks commands such as `hermes setup`, `hermes config set`, and
+`hermes gateway install`. OAuth credentials remain managed by Hermes.
+
+**Hermes Mobile.**
+
+Gaia installs and enables the official Hermes Mobile connector from a
+Nix-pinned source. Its revision matches the pinned Hermes runtime's plugin
+catalog; update both pins together. Hermes supplies the connector's Python
+dependency. Home Manager runs the gateway at login and binds its Webapp to
+`127.0.0.1:9120`. Do not use `hermes plugins install` or `hermes plugins update`
+for the connector, or `hermes update` for the runtime: update the Nix pins.
+
+Before the first managed deployment, back up `~/.hermes/config.yaml`. If an
+unmanaged copy of the connector exists under `~/.hermes/plugins/`, move it
+outside that directory so the Nix-managed copy is the only one discovered.
+If Hermes Desktop or `hermes gateway install` set up a gateway at login, turn
+off Desktop's background startup and uninstall that gateway before deploying,
+so it does not compete with the Home Manager LaunchAgent. Keep the backup and
+plugin data until the new gateway is working.
+
+For the [official Hermes Mobile app](https://hermesagent.com/docs/user-guide/mobile),
+register the Webapp's Nous Portal OAuth URL **before the first managed
+deployment**. Hermes currently blocks `hermes webapp register` in managed
+mode and expects the hosting platform to provision OAuth. Gaia already installs
+Tailscale: sign in on both devices, check `tailscale serve status` for an
+existing route, then run `tailscale serve --bg 9120` if port 443 is available.
+Approve Tailscale HTTPS certificates if prompted. This creates a tailnet-only
+HTTPS endpoint; certificate transparency logs expose the tailnet hostname.
+Do not expose the Webapp directly or use Tailscale Funnel.
+
+While Hermes is still unmanaged, run `hermes auth add nous`, then
+`hermes webapp register --public-url https://<machine>.<tailnet>.ts.net` with
+the URL from `tailscale serve status`. The Home Manager activation preserves
+the registered URL and OAuth state. If already managed without a registered
+URL, or if the URL changes, upstream currently has no supported registration
+command for this setup. After explicitly deploying, check `hermes gateway
+status` and `hermes plugins list --plain --no-bundled`, then connect the phone
+to the same tailnet, open Hermes Mobile, choose Connect to a Self-Hosted Server,
+and sign in using the HTTPS URL. In Settings > Notifications, select the server,
+set up notifications, and send a test. The Mac must be awake and signed in for
+its login gateway to be reachable.
 
 Gaia also includes the slim Hindsight server from `llm-agents.nix`. Its Nix
 package does not include local embedding or reranking models. It is installed

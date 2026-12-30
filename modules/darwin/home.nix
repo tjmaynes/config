@@ -1,18 +1,15 @@
 {
   lib,
-  llm-agents,
-  pkgs,
   user,
   ...
 }:
 {
   imports = [
+    ./hermes.nix
     ./mail.nix
     ./terminal.nix
     ./vscode.nix
   ];
-
-  home.packages = [ llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.hermes-desktop ];
 
   home.activation.ensureScreencaptureDirectory = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run mkdir -p -- "${user.homeDirectory}/workspace/screencaptures"
