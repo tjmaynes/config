@@ -204,10 +204,13 @@ class GaiaTests(unittest.TestCase):
         self.assertNotIn("podman", [brew["name"] for brew in brews])
 
     def test_homebrew_casks(self):
+        taps = eval_json(f"{CONFIG}.homebrew.taps")
+        self.assertIn("pistachionet/awake", [tap["name"] for tap in taps])
         casks = eval_json(f"{CONFIG}.homebrew.casks")
         self.assertEqual(
             [cask["name"] for cask in casks],
             [
+                "pistachionet/awake/awake",
                 "blender",
                 "chatgpt",
                 "display-pilot",

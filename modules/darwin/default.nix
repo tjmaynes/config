@@ -54,7 +54,9 @@ in
   homebrew = {
     enable = true;
     brews = [ "atuin" ];
+    taps = [ "pistachionet/awake" ];
     casks = [
+      "pistachionet/awake/awake"
       "blender"
       "chatgpt"
       "display-pilot"

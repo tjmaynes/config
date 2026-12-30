@@ -371,6 +371,14 @@ Gaia installs its nixpkgs graphical application bundles in `/Applications/Nix Ap
 during activation. Other applications, including Google Chrome (the
 `google-chrome` cask), use its declarative Homebrew configuration.
 
+Awake is installed from its [Homebrew tap](https://github.com/pistachionet/awake)
+to keep Gaia awake with the lid closed. After activation, open Awake, choose
+**Grant permission (one-time)** from its menu, and authenticate as an
+administrator. This creates a sudoers rule allowing Awake to toggle the system
+sleep setting. Then enable **Keep awake with lid closed** in the menu. Use
+**Remove permission** to restore sleep and remove the rule. Awake can increase
+battery use and heat while the lid is closed; avoid heavy workloads in a bag.
+
 Home Manager opens ChatGPT at graphical login through the
 `org.nix-community.home.open-chatgpt` LaunchAgent. The first activation can
 also open ChatGPT when it loads the agent.
